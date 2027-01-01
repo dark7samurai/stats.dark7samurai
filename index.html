@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>stats.dark7samurai — статус и статистика</title>
+<meta name="description" content="Во что играю сейчас, сколько времени, что открыто — живой статус dark7samurai.">
+<style>
+  :root {
+    --bg: #0d1117;
+    --fg: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --border: #30363d;
+    --soft: #161b22;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+  }
+  main { max-width: 640px; width: 100%; }
+  h1 {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+  .panel {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .panel h2 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+  .row:first-of-type { border-top: none; }
+  .row .name { color: var(--fg); }
+  .row .name a { color: var(--fg); text-decoration: none; }
+  .row .name a:hover { color: var(--accent); }
+  .row .meta { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .row .badge {
+    font-size: 0.75rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px 8px;
+    margin-left: 8px;
+  }
+  .live {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #3fb950;
+    margin-right: 8px;
+  }
+  footer {
+    color: var(--muted);
+    font-size: 0.78rem;
+    text-align: center;
+    margin-top: 24px;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Статус</h1>
+  <p class="sub">stats.dark7samurai · обновляется программой samurai-app-stats</p>
+
+  <div class="panel">
+    <h2><span class="live"></span>Сейчас</h2>
+    <div id="now">
+      <div class="row">
+        <span class="name">Играет в «Undertale» <span class="badge">Steam</span></span>
+        <span class="meta">2 часа 15 минут 47 секунд</span>
+      </div>
+      <div class="row">
+        <span class="name">На связи в «VK Мессенджер»</span>
+        <span class="meta">фоновый</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Сегодня</h2>
+    <div id="today">
+      <div class="row">
+        <span class="name">Undertale</span>
+        <span class="meta">2 ч 16 м</span>
+      </div>
+      <div class="row">
+        <span class="name">VK Мессенджер</span>
+        <span class="meta">38 м</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>За неделю</h2>
+    <div id="week">
+      <div class="row">
+        <span class="name">Undertale</span>
+        <span class="meta">11 ч 40 м</span>
+      </div>
+      <div class="row">
+        <span class="name">Genshin Impact</span>
+        <span class="meta">6 ч 05 м</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>Данные на странице — демонстрационные: каркас до запуска samurai-app-stats · <a href="https://dark7samurai.pro">dark7samurai.pro</a> © 2027</footer>
+</main>
+</body>
+</html>
